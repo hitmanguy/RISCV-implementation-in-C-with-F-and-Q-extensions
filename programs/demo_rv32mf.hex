@@ -1,0 +1,25 @@
+# RV32M + RV32F demonstration program
+# Exercises: mul, div, divu-by-zero spec, signed fcvt.s.w, fadd.s, fmul.s,
+#            fmadd.s, fsqrt.s, flt.s/feq.s, fsw/flw, and writable f0 + load-use stall
+
+0x00700093  # addi x1, x0, 7
+0x00600113  # addi x2, x0, 6
+0x022081B3  # mul  x3, x1, x2          -> x3 = 42
+0x0221C233  # div  x4, x3, x2          -> x4 = 7
+0x0200D2B3  # divu x5, x1, x0          -> x5 = 0xFFFFFFFF (spec)
+0xFF900313  # addi x6, x0, -7
+0xD0008053  # fcvt.s.w f0, x1          -> f0 = 7.0 (f0 is writable in RV32F)
+0xD00300D3  # fcvt.s.w f1, x6          -> f1 = -7.0
+0xD0010153  # fcvt.s.w f2, x2          -> f2 = 6.0
+0x001001D3  # fadd.s f3, f0, f1        -> f3 = 0.0
+0x10200253  # fmul.s f4, f0, f2        -> f4 = 42.0
+0x102002C3  # fmadd.s f5, f0, f2, f2   -> f5 = 48.0
+0x01000393  # addi x7, x0, 16
+0xD0038353  # fcvt.s.w f6, x7          -> f6 = 16.0
+0x580303D3  # fsqrt.s f7, f6           -> f7 = 4.0
+0xA0009453  # flt.s x8, f1, f0         -> x8 = 1 (-7.0 < 7.0)
+0xA00024D3  # feq.s x9, f0, f0         -> x9 = 1 (7.0 == 7.0)
+0x00502027  # fsw  f5, 0(x0)           -> mem[0x0] = 48.0f
+0x00002007  # flw  f0, 0(x0)           -> f0 = 48.0f
+0x00700453  # fadd.s f8, f0, f7        -> load-use stall on f0, f8 = 52.0f
+0x00000000  # halt

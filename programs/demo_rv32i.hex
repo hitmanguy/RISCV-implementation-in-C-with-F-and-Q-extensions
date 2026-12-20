@@ -1,0 +1,71 @@
+# Built-in RV32I pipeline demo program (identical to default `./simulator`)
+# Exercises: ALU, forwarding chains, load-use stall, branches, JAL, JALR, shifts, SLT/SLTU, LUI/AUIPC
+
+0x00500093  # addi ra, x0, 5
+0x00100113  # addi sp, x0, 1
+0x002081B3  # add  gp, ra, sp
+0x00300213  # addi tp, x0, 3
+0x00418233  # add  tp, gp, tp
+
+0x00002283  # lw   t0, 0(x0)
+0x00128293  # addi t0, t0, 1       (load-use stall)
+0x0050A023  # sw   t0, 0(x0)
+
+0x00100293  # addi t0, x0, 1
+0x00128313  # addi t1, t0, 1
+0x00130393  # addi t2, t1, 1
+0x00138413  # addi s0, t2, 1
+
+0x00200293  # addi t0, x0, 2
+0x00300313  # addi t1, x0, 3
+0x00628463  # beq  t0, t1, +8      (not taken)
+0x00100393  # addi t2, x0, 1
+
+0x00400413  # addi s0, x0, 4
+0x00800493  # addi s1, x0, 8
+0x00940463  # beq  s0, s1, +8      (not taken)
+0x00100513  # addi a0, x0, 1
+0x00400513  # addi a0, x0, 4
+0x00800593  # addi a1, x0, 8
+0x00B50463  # beq  a0, a1, +8      (not taken)
+0x00900613  # addi a2, x0, 9
+
+0x008000EF  # jal  ra, +8          (taken, flush 2)
+0xFF000693  # addi a3, x0, -16     (flushed)
+0x00F00713  # addi a4, x0, 15      (target)
+
+0x00000793  # addi a5, x0, 0
+0x07C78067  # jalr x0, a5, 0x7C    (taken, flush 2)
+0xFF000813  # addi a6, x0, -16     (flushed)
+0xFF000893  # addi a7, x0, -16     (flushed)
+0x01000893  # addi a7, x0, 16      (target)
+
+0x00300F13  # addi t5, x0, 3
+0x00500F93  # addi t6, x0, 5
+0x01FF0FB3  # add  t6, t5, t6
+0x41FF0F33  # sub  t5, t5, t6
+
+0x0FF00813  # addi a6, x0, 0xFF
+0x0F000893  # addi a7, x0, 0xF0
+0x0108F8B3  # and  a7, a7, a6
+0x0108E833  # or   a6, a7, a6
+0x01184833  # xor  a6, a6, a7
+
+0x00400513  # addi a0, x0, 4
+0x00151513  # slli a0, a0, 1
+0x00255513  # srli a0, a0, 2
+0x40155513  # srai a0, a0, 1
+
+0xFFF00A93  # addi s5, x0, -1
+0x00100B13  # addi s6, x0, 1
+0x016AAB33  # slt  s6, s5, s6
+0x016ABB33  # sltu s6, s5, s6
+
+0x01000C13  # addi s8, x0, 16
+0x018A2023  # sw   s8, 0(s4)
+0x000A2C83  # lw   s9, 0(s4)
+
+0x12345DB7  # lui   s11, 0x12345
+0x00001D17  # auipc s10, 0x1
+
+0x00000000  # halt

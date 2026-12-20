@@ -1,4 +1,3 @@
-// --- START OF FILE pipeline_defs.h ---
 #ifndef PIPELINE_DEFS_H
 #define PIPELINE_DEFS_H
 
@@ -14,10 +13,11 @@ enum class FPUOps : uint8_t {
     FADD_S, FSUB_S, FMUL_S, FDIV_S, FSQRT_S, FSGNJ_S, FMINMAX_S,
     FCVT_W_S, FCVT_S_W, FCMP_S, FCLASS_S, FMV_X_W, FMV_W_X,
     FMADD_S, FMSUB_S, FNMSUB_S, FNMADD_S,
-    UNKNOWN 
+    UNKNOWN
 };
 
 struct ControlSignals {
+    // Integer datapath control
     bool RegWrite = false;
     bool MemRead = false;
     bool MemWrite = false;
@@ -26,13 +26,17 @@ struct ControlSignals {
     ALUOps ALUOperation = ALUOps::ADD;
     bool Jump = false;
     bool Branch = false;
+
+    // Floating-point (RV32F) datapath control
     bool fpRegWrite = false;
     bool fpMemRead = false;
     bool fpMemWrite = false;
     bool fpMemToReg = false;
     bool fpResultIsInt = false;
-    FPUOps FPUOperation = FPUOps::UNKNOWN; // Default to unknown
+    FPUOps FPUOperation = FPUOps::UNKNOWN;
     bool isFP = false;
+
+    // Operand and destination usage flags for forwarding & hazard detection
     bool usesRS1 = false;
     bool usesRS2 = false;
     bool usesFS1 = false;
@@ -89,4 +93,4 @@ struct MEMWB_Reg {
     ControlSignals control{};
 };
 
-#endif 
+#endif  // PIPELINE_DEFS_H

@@ -1,0 +1,15 @@
+# Build directories and binaries
+build/
+cmake-build-*/
+*.o
+*.obj
+*.exe
+*.out
+simulator
+test_simulator
+
+# Editor / OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
